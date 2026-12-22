@@ -21,8 +21,8 @@ def run(config: Config, client: GitHubClient, profile: Profile, repos: List[Repo
         identity=config.identity,
         dash_cfg=config.dashboard,
         theme=config.theme,
-        width=config.layout.dashboard_panel_width,
-        height=config.layout.terminal_height + config.layout.heatmap_height // 2,
+        width=config.layout.width,
+        height=144,
         fade_duration_ms=config.animation.fade_duration_ms,
     )
     out_path = config.assets_dir / "dashboard.svg"

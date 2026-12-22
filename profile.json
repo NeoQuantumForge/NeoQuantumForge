@@ -5,11 +5,11 @@
   },
   "identity": {
     "display_name": "Ali Rizwan",
-    "role": "Cyber Security Student",
-    "tagline": "Securing systems, one repo at a time.",
-    "location": "Pakistan",
+    "role": "Cybersecurity & Systems Student",
+    "tagline": "Building isolated security labs, privacy infrastructure, and clean automation.",
+    "location": "Islamabad, Pakistan",
     "website": "",
-    "current_focus": "Cyber Security & Automation"
+    "current_focus": "Tor, Network Security & Privacy Infra"
   },
   "photo": {
     "path": "assets/photo.jpg"
@@ -21,43 +21,45 @@
     "website": ""
   },
   "theme": {
-    "name": "neoquantum-dark",
-    "background": "#0d1117",
-    "panel_background": "#161b22",
-    "border": "#30363d",
-    "text_primary": "#c9d1d9",
-    "text_secondary": "#8b949e",
-    "accent": "#58a6ff",
-    "accent_dim": "#1f6feb",
-    "success": "#3fb950",
-    "font_family": "'JetBrains Mono', 'Fira Code', 'Consolas', monospace"
+    "name": "obsidian-monochrome",
+    "background": "#09090b",
+    "panel_background": "#0f0f12",
+    "border": "#27272a",
+    "text_primary": "#f4f4f5",
+    "text_secondary": "#a1a1aa",
+    "accent": "#10b981",
+    "accent_dim": "#059669",
+    "success": "#34d399",
+    "font_family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
   },
   "animation": {
     "boot_speed_ms": 220,
     "typing_speed_ms": 55,
     "ascii_reveal_speed_ms": 18,
-    "heatmap_reveal_speed_ms": 12,
-    "fade_duration_ms": 600
+    "heatmap_reveal_speed_ms": 10,
+    "fade_duration_ms": 500
   },
   "dashboard": {
     "widgets": [
-      "name",
-      "role",
-      "followers",
-      "stars",
       "public_repos",
-      "pinned_projects",
-      "featured_projects",
+      "stars",
+      "followers",
       "top_languages",
       "latest_repository",
-      "current_focus",
-      "website",
-      "location",
       "last_updated"
     ],
-    "pinned_repositories": ["airport-management", "linkedin-automation", "hotel-management"],
-    "featured_repositories": [],
-    "max_top_languages": 5
+    "pinned_repositories": [
+      "ONYX",
+      "Linkedin-ai-automation",
+      "hyprland-samurai-rice"
+    ],
+    "featured_repositories": [
+      "ONYX",
+      "NeoQuantumForge",
+      "Linkedin-ai-automation",
+      "hyprland-samurai-rice"
+    ],
+    "max_top_languages": 4
   },
   "ascii": {
     "charset": "@#%*+=-:. ",
@@ -75,36 +77,24 @@
     "typing_speed_ms": 45,
     "commands": [
       {
-        "cmd": "boot",
-        "output": ["Initializing...", "Ready."]
+        "cmd": "whoami",
+        "output": ["{display_name} — {role}"]
       },
       {
-        "cmd": "whoami",
-        "output": ["{display_name}", "{role}"]
+        "cmd": "focus",
+        "output": ["Tor, Network Security & Privacy Infra"]
       },
       {
         "cmd": "projects",
         "output": "auto:pinned_repositories"
-      },
-      {
-        "cmd": "skills",
-        "output": ["Python", "C++", "Docker", "Linux", "Git"]
-      },
-      {
-        "cmd": "languages",
-        "output": "auto:languages"
-      },
-      {
-        "cmd": "help",
-        "output": ["boot, whoami, projects, skills, languages, contact, help"]
       }
     ]
   },
   "layout": {
     "width": 900,
     "ascii_panel_width": 360,
-    "dashboard_panel_width": 500,
-    "terminal_height": 260,
+    "dashboard_panel_width": 900,
+    "terminal_height": 140,
     "heatmap_height": 180,
     "mobile_breakpoint": 600
   },

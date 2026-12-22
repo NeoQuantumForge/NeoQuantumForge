@@ -1,131 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace">
-  <defs/>
-  <rect x="0" y="0" width="500" height="350" fill="#161b22" stroke-width="1" rx="10" opacity="1"/>
-  <rect x="0" y="0" width="500" height="350" fill="none" stroke="#30363d" stroke-width="1" rx="10" opacity="1"/>
-  <g opacity="1" id="dashboard-header">
-    <text x="18" y="26" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="start" letter-spacing="1.5" opacity="1" xml-space="preserve">
-      LIVE DASHBOARD
-    </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 144" width="900" height="144" role="img" aria-label="GitHub live telemetry">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f0f12"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="899" height="143" rx="12" fill="url(#cardBg)" stroke="#27272a" stroke-width="1"/>
+
+  <!-- Top bar -->
+  <circle cx="26" cy="24" r="3.5" fill="#10b981">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="38" y="28" fill="#a1a1aa" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">LIVE TELEMETRY</text>
+  <text x="876" y="28" text-anchor="end" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="0.4">SYNCED 2026-12-22 17:55 UTC</text>
+  <line x1="20" y1="42" x2="880" y2="42" stroke="#1f1f23" stroke-width="1"/>
+
+  <!-- Vertical dividers -->
+  <line x1="225.0" y1="58" x2="225.0" y2="122" stroke="#1f1f23" stroke-width="1"/>
+  <line x1="450.0" y1="58" x2="450.0" y2="122" stroke="#1f1f23" stroke-width="1"/>
+  <line x1="675.0" y1="58" x2="675.0" y2="122" stroke="#1f1f23" stroke-width="1"/>
+
+  <!-- KPI 1: Public Repos -->
+  <g>
+    <text x="26" y="72" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">REPOSITORIES</text>
+    <text x="26" y="106" fill="#f4f4f5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="-0.5">4</text>
+    <text x="26" y="123" fill="#10b981" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">PUBLIC</text>
   </g>
-  <line x1="18" y1="36" x2="482" y2="36" stroke="#30363d" stroke-width="1" opacity="1"/>
-  <g opacity="1" id="dashboard-rows">
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.15s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="58.0" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        NAME
-      </text>
-      <text x="210" y="58.0" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Ali Rizwan
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.23s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="80.61538461538461" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        ROLE
-      </text>
-      <text x="210" y="80.61538461538461" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Cyber Security Student
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.31s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="103.23076923076923" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        FOLLOWERS
-      </text>
-      <text x="210" y="103.23076923076923" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        0
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.39s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="125.84615384615385" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        TOTAL STARS
-      </text>
-      <text x="210" y="125.84615384615385" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        1
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.47s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="148.46153846153845" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        PUBLIC REPOS
-      </text>
-      <text x="210" y="148.46153846153845" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        4
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.55s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="171.0769230769231" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        PINNED
-      </text>
-      <text x="210" y="171.0769230769231" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Linkedin-ai-automation, NeoQuantu…
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.63s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="193.6923076923077" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        FEATURED
-      </text>
-      <text x="210" y="193.6923076923077" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Linkedin-ai-automation, NeoQuantu…
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.71s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="216.30769230769232" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        TOP LANGUAGES
-      </text>
-      <text x="210" y="216.30769230769232" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Python, HTML
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.79s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="238.92307692307693" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        LATEST REPO
-      </text>
-      <text x="210" y="238.92307692307693" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        hyprland-samurai-rice
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.87s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="261.53846153846155" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        CURRENT FOCUS
-      </text>
-      <text x="210" y="261.53846153846155" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Cyber Security &amp; Automation
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.95s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="284.1538461538462" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        WEBSITE
-      </text>
-      <text x="210" y="284.1538461538462" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        —
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="1.03s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="306.7692307692308" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        LOCATION
-      </text>
-      <text x="210" y="306.7692307692308" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        Islamabad, Pakistan
-      </text>
-    </g>
-    <g opacity="0">
-      <animate attributeName="opacity" values="0;1" dur="0.6s" begin="1.11s" fill="freeze" repeatCount="1"/>
-      <text x="18" y="329.3846153846154" fill="#8b949e" font-size="10.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" letter-spacing="0.5" opacity="1" xml-space="preserve">
-        LAST UPDATED
-      </text>
-      <text x="210" y="329.3846153846154" fill="#c9d1d9" font-size="11.5" font-weight="normal" font-family="&apos;JetBrains Mono&apos;, &apos;Fira Code&apos;, &apos;Consolas&apos;, monospace" text-anchor="start" opacity="1" xml-space="preserve">
-        2026-12-22 12:24 UTC
-      </text>
-    </g>
+
+  <!-- KPI 2: Stars -->
+  <g>
+    <text x="249.0" y="72" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">STARS EARNED</text>
+    <text x="249.0" y="106" fill="#f4f4f5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="-0.5">1</text>
+    <text x="249.0" y="123" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">NON-FORK</text>
+  </g>
+
+  <!-- KPI 3: Followers -->
+  <g>
+    <text x="474.0" y="72" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">FOLLOWERS</text>
+    <text x="474.0" y="106" fill="#f4f4f5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="700" letter-spacing="-0.5">0</text>
+    <text x="474.0" y="123" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">NETWORK</text>
+  </g>
+
+  <!-- KPI 4: Languages & Latest -->
+  <g>
+    <text x="699.0" y="72" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">STACK &amp; LATEST</text>
+    <text x="699.0" y="96" fill="#f4f4f5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">Python, HTML</text>
+    <text x="699.0" y="118" fill="#10b981" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">&#x21B3; hyprland-samurai-rice</text>
   </g>
 </svg>

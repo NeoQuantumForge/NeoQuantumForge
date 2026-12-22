@@ -20,7 +20,7 @@ log = get_logger("heatmap_engine")
 
 CELL_SIZE = 11
 CELL_GAP = 3
-LEVEL_COLORS_DARK = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+LEVEL_COLORS_DARK = ["#18181b", "#064e3b", "#047857", "#10b981", "#34d399"]
 
 
 @dataclass

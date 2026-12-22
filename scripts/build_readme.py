@@ -1,174 +1,223 @@
 """
 build_readme.py
 ----------------
-Two responsibilities:
-
-1. Renders boot.svg -- the "Initializing NeoQuantumForge..." sequence
-   shown before the dashboard/terminal/heatmap appear, using the same
-   svg_engine primitives as everything else.
-2. Assembles the final README.md that embeds all generated SVGs in the
-   layout described in the project spec, with a responsive (mobile
-   degrading to single-column) table layout, footer, social links and
-   tech stack badges.
+Generates:
+  1. assets/hero.svg  -- Obsidian Monochrome editorial header banner
+  2. README.md        -- Clean, high-signal developer profile page
 """
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, List
 
 from config import Config
-from svg_engine import SVGDocument, animate, rect, text
-from utils import get_logger
+from utils import get_logger, utc_now_iso, xml_escape
 
 log = get_logger("build_readme")
 
-BOOT_LINES = [
-    "Initializing NeoQuantumForge...",
-    "Loading Modules...",
-    "Connecting to GitHub...",
-    "Loading Profile...",
-    "Loading Repositories...",
-    "Loading Dashboard...",
-    "Loading Terminal...",
-    "Loading Heatmap...",
-    "System Ready.",
-]
+MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace"
+SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 
-def build_boot_svg(config: Config) -> str:
+def build_hero_svg(config: Config) -> str:
     width = config.layout.width
-    height = 200
-    doc = SVGDocument(width, height, font_family="monospace", background="#010409")
-    doc.add(rect(0, 0, width, height, fill="none", stroke=config.theme.border, stroke_width=1, rx=10))
+    height = 228
+    name = xml_escape(config.identity.display_name)
+    handle = xml_escape(f"@{config.github.username}")
+    tagline = xml_escape(config.identity.tagline)
+    location = xml_escape((config.identity.location or "Earth").upper())
+    focus = xml_escape((config.identity.current_focus or "Systems & Security").upper())
+    accent = config.theme.accent
+    border = config.theme.border
+    text_primary = config.theme.text_primary
+    text_secondary = config.theme.text_secondary
 
-    step_ms = config.animation.boot_speed_ms / 1000.0
-    y = 28
-    t = 0.1
-    for line in BOOT_LINES:
-        color = config.theme.success if line == "System Ready." else config.theme.text_primary
-        node = text(18, y, f"$ {line}", fill=color, font_size=12.5, font_family="monospace")
-        node.attrs["opacity"] = 0
-        node.add(animate("opacity", "0;1", "0.2s", begin=f"{t:.2f}s"))
-        doc.add(node)
-        t += step_ms
-        y += 17
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{name} — {handle}">
+  <defs>
+    <pattern id="dotGrid" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#27272a" opacity="0.65"/>
+    </pattern>
+    <radialGradient id="emeraldGlow" cx="86%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="{accent}" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0c0f"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#27272a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#27272a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
 
-    # after boot completes, fade the whole boot panel out so the real UI can
-    # take its place visually (GitHub renders everything statically stacked,
-    # so we simply let it settle at reduced prominence)
-    return doc.render()
+  <!-- Base card -->
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#bgGrad)" stroke="{border}" stroke-width="1"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="13" fill="url(#dotGrid)"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="13" fill="url(#emeraldGlow)"/>
 
+  <!-- Subtle corner ticks -->
+  <path d="M18 30 V18 H30" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+  <path d="M{width - 30} 18 H{width - 18} V30" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
 
-def _social_badges(social_links: Dict[str, str]) -> str:
-    icons = {
-        "github": ("GitHub", "181717", "github"),
-        "linkedin": ("LinkedIn", "0A66C2", "linkedin"),
-        "twitter": ("Twitter", "1DA1F2", "twitter"),
-        "website": ("Website", "58A6FF", "google-chrome"),
-    }
-    badges = []
-    for key, url in social_links.items():
-        if not url:
-            continue
-        label, color, logo = icons.get(key, (key.title(), "58A6FF", "internet-explorer"))
-        badges.append(
-            f'[![{label}](https://img.shields.io/badge/{label}-{color}?style=for-the-badge&'
-            f'logo={logo}&logoColor=white)]({url})'
-        )
-    return "  \n".join(badges)
+  <!-- Geometric layered emblem (right side) -->
+  <g transform="translate({width - 135}, 100)" opacity="0.9">
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="none" stroke="#27272a" stroke-width="1.2"/>
+    <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19" fill="none" stroke="{accent}" stroke-width="1.2" opacity="0.55"/>
+    <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="{accent}" fill-opacity="0.08" stroke="{accent}" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="3.8" fill="{accent}">
+      <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
 
+  <!-- Status pill -->
+  <g transform="translate(46, 40)">
+    <rect x="0" y="0" width="218" height="24" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1"/>
+    <circle cx="14" cy="12" r="3.5" fill="{accent}">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="15.5" fill="#d4d4d8" font-family="{MONO}" font-size="9.5" letter-spacing="1.1">ACTIVE &#x00B7; {location}</text>
+  </g>
 
-def _tech_stack_badges() -> str:
-    stack = [
-        ("Python", "3776AB", "python"),
-        ("SVG", "FFB13B", "svg"),
-        ("GitHub_Actions", "2088FF", "githubactions"),
-        ("Pillow", "5C3EE8", "python"),
-    ]
-    return " ".join(
-        f'![{name}](https://img.shields.io/badge/{name}-{color}?style=flat-square&logo={logo}&logoColor=white)'
-        for name, color, logo in stack
-    )
+  <!-- Main name + handle -->
+  <text x="46" y="114" fill="{text_primary}" font-family="{SANS}" font-size="44" font-weight="800" letter-spacing="-1.2">{name}</text>
+  <text x="48" y="140" fill="{accent}" font-family="{MONO}" font-size="13.5" font-weight="500" letter-spacing="0.4">{handle}</text>
+
+  <!-- Tagline -->
+  <text x="48" y="166" fill="{text_secondary}" font-family="{SANS}" font-size="14.5" font-weight="400">{tagline}</text>
+
+  <!-- Divider + bottom meta bar -->
+  <line x1="46" y1="184" x2="{width - 46}" y2="184" stroke="url(#ruleGrad)" stroke-width="1"/>
+  <text x="48" y="206" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">FOCUS // <tspan fill="#d4d4d8">{focus}</tspan></text>
+  <text x="{width - 46}" y="206" text-anchor="end" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">STACK // <tspan fill="#d4d4d8">PYTHON &#x00B7; C++ &#x00B7; LINUX &#x00B7; DOCKER</tspan></text>
+</svg>
+'''
 
 
 README_TEMPLATE = """<!--
-  This README is generated automatically by NeoQuantumForge.
-  Do not edit by hand -- run `python main.py` or wait for the daily
-  GitHub Actions workflow. See scripts/build_readme.py.
+  Auto-generated by NeoQuantumForge (scripts/build_readme.py).
+  Updated daily via GitHub Actions.
 -->
 
 <div align="center">
 
-<img src="assets/boot.svg" alt="boot sequence" width="100%"/>
+<img src="assets/hero.svg" alt="Ali Rizwan — NeoQuantumForge" width="100%" />
 
 </div>
 
+<br />
+
+### About
+
+Cybersecurity student in **Islamabad** focused on **network security, privacy infrastructure, and systems automation**. I like building isolated, reproducible labs with real packets and clean engineering rather than toy demos.
+
+---
+
+### Selected Work
+
 <table>
 <tr>
-<td valign="top" width="42%">
+<td width="50%" valign="top">
 
-<img src="assets/ascii.svg" alt="ascii portrait" width="100%"/>
+#### `01` &nbsp;[**ONYX**](https://github.com/NeoQuantumForge/ONYX) &nbsp;<sub>`FLAGSHIP`</sub>
+Local-first **Tor anonymity & global network infrastructure lab** with isolated Linux namespaces, `tc netem` / `nftables` emulation, real PCAPNG dissection, attack-vs-defence experiments, and an interactive 3D Obsidian Globe.
+
+<sub>`FastAPI` &middot; `React` &middot; `Three.js` &middot; `Docker` &middot; `TShark`</sub>
 
 </td>
-<td valign="top" width="58%">
+<td width="50%" valign="top">
 
-<img src="assets/dashboard.svg" alt="live dashboard" width="100%"/>
+#### `02` &nbsp;[**LinkedIn AI Automation**](https://github.com/NeoQuantumForge/Linkedin-ai-automation)
+End-to-end automated content pipeline powered by **n8n**, **Groq**, **Google Sheets**, **Docker**, and the LinkedIn API.
+
+<sub>`n8n` &middot; `Groq` &middot; `Docker` &middot; `REST API`</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### `03` &nbsp;[**Hyprland Samurai Rice**](https://github.com/NeoQuantumForge/hyprland-samurai-rice)
+Minimal, keyboard-driven **Hyprland / Wayland** desktop dotfiles tuned for speed, contrast, and daily terminal work.
+
+<sub>`Linux` &middot; `Hyprland` &middot; `Wayland` &middot; `Dotfiles`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+#### `04` &nbsp;[**NeoQuantumForge**](https://github.com/NeoQuantumForge/NeoQuantumForge)
+The Python + **GitHub Actions** SVG engine that powers this profile — fetching live stats and rebuilding assets daily.
+
+<sub>`Python` &middot; `SVG` &middot; `GitHub Actions`</sub>
 
 </td>
 </tr>
 </table>
 
-<img src="assets/terminal.svg" alt="animated terminal" width="100%"/>
+---
 
-<img src="assets/heatmap.svg" alt="contribution heatmap" width="100%"/>
+### Stack
+
+<p>
+  <img src="https://img.shields.io/badge/Python-09090b?style=flat-square&logo=python&logoColor=10b981" alt="Python" />
+  <img src="https://img.shields.io/badge/C++-09090b?style=flat-square&logo=cplusplus&logoColor=10b981" alt="C++" />
+  <img src="https://img.shields.io/badge/TypeScript-09090b?style=flat-square&logo=typescript&logoColor=10b981" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Linux-09090b?style=flat-square&logo=linux&logoColor=f4f4f5" alt="Linux" />
+  <img src="https://img.shields.io/badge/Docker-09090b?style=flat-square&logo=docker&logoColor=f4f4f5" alt="Docker" />
+  <img src="https://img.shields.io/badge/FastAPI-09090b?style=flat-square&logo=fastapi&logoColor=10b981" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-09090b?style=flat-square&logo=react&logoColor=f4f4f5" alt="React" />
+  <img src="https://img.shields.io/badge/Wireshark-09090b?style=flat-square&logo=wireshark&logoColor=f4f4f5" alt="Wireshark" />
+  <img src="https://img.shields.io/badge/Tor_Lab-09090b?style=flat-square&logo=torproject&logoColor=10b981" alt="Tor" />
+  <img src="https://img.shields.io/badge/Git-09090b?style=flat-square&logo=git&logoColor=f4f4f5" alt="Git" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-09090b?style=flat-square&logo=githubactions&logoColor=f4f4f5" alt="GitHub Actions" />
+</p>
+
+---
+
+### Live Telemetry
 
 <div align="center">
 
-### Connect
+<img src="assets/dashboard.svg" alt="live telemetry" width="100%" />
 
-{social_badges}
+<br />
 
-### Built With
+<img src="assets/heatmap.svg" alt="contribution heatmap" width="100%" />
 
-{tech_badges}
+</div>
 
-<sub>Last generated {last_updated} &middot; regenerated daily via GitHub Actions &middot;
-powered by <a href="https://github.com/{username}/NeoQuantumForge">NeoQuantumForge</a></sub>
+---
+
+<div align="center">
+
+[![GitHub](https://img.shields.io/badge/GitHub-09090b?style=for-the-badge&logo=github&logoColor=f4f4f5)](https://github.com/{username})&nbsp;&nbsp;
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-09090b?style=for-the-badge&logo=linkedin&logoColor=10b981)]({linkedin_url})
+
+<br />
+
+<sub>Last refreshed {last_updated} &middot; powered by <a href="https://github.com/{username}/NeoQuantumForge">NeoQuantumForge</a></sub>
 
 </div>
 """
 
-MOBILE_NOTE = """
-<!--
-  Mobile degradation note: the <table> layout above collapses gracefully
-  on narrow viewports because GitHub's mobile renderer stacks table cells
-  vertically once the viewport drops below the table's natural width, and
-  each embedded SVG uses width="100%" so it scales down rather than
-  overflowing.
--->
-"""
-
 
 def build_readme(config: Config, username: str) -> str:
-    from utils import utc_now_iso
-
-    social = _social_badges(config.social_links)
-    tech = _tech_stack_badges()
-    content = README_TEMPLATE.format(
-        social_badges=social or "_No social links configured_",
-        tech_badges=tech,
-        last_updated=utc_now_iso(),
+    linkedin_url = config.social_links.get("linkedin") or f"https://github.com/{username}"
+    return README_TEMPLATE.format(
         username=username,
+        linkedin_url=linkedin_url,
+        last_updated=utc_now_iso(),
     )
-    return content + MOBILE_NOTE
 
 
 def run(config: Config) -> Path:
-    boot_svg = build_boot_svg(config)
-    boot_path = config.assets_dir / "boot.svg"
-    boot_path.write_text(boot_svg, encoding="utf-8")
-    log.info("Wrote %s", boot_path)
+    hero_svg = build_hero_svg(config)
+    hero_path = config.assets_dir / "hero.svg"
+    hero_path.write_text(hero_svg, encoding="utf-8")
+    log.info("Wrote %s", hero_path)
 
     readme_content = build_readme(config, config.github.username)
     readme_path = Path(config.output.readme_path)

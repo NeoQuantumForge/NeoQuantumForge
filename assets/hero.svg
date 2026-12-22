@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 228" width="900" height="228" role="img" aria-label="Ali Rizwan — @NeoQuantumForge">
+  <defs>
+    <pattern id="dotGrid" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#27272a" opacity="0.65"/>
+    </pattern>
+    <radialGradient id="emeraldGlow" cx="86%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0c0f"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#27272a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#27272a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base card -->
+  <rect x="0.5" y="0.5" width="899" height="227" rx="14" fill="url(#bgGrad)" stroke="#27272a" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="226" rx="13" fill="url(#dotGrid)"/>
+  <rect x="1" y="1" width="898" height="226" rx="13" fill="url(#emeraldGlow)"/>
+
+  <!-- Subtle corner ticks -->
+  <path d="M18 30 V18 H30" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+  <path d="M870 18 H882 V30" fill="none" stroke="#3f3f46" stroke-width="1.2"/>
+
+  <!-- Geometric layered emblem (right side) -->
+  <g transform="translate(765, 100)" opacity="0.9">
+    <polygon points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="none" stroke="#27272a" stroke-width="1.2"/>
+    <polygon points="0,-38 33,-19 33,19 0,38 -33,19 -33,-19" fill="none" stroke="#10b981" stroke-width="1.2" opacity="0.55"/>
+    <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="3.8" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Status pill -->
+  <g transform="translate(46, 40)">
+    <rect x="0" y="0" width="218" height="24" rx="12" fill="#18181b" stroke="#27272a" stroke-width="1"/>
+    <circle cx="14" cy="12" r="3.5" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="26" y="15.5" fill="#d4d4d8" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.1">ACTIVE &#x00B7; ISLAMABAD, PAKISTAN</text>
+  </g>
+
+  <!-- Main name + handle -->
+  <text x="46" y="114" fill="#f4f4f5" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2">Ali Rizwan</text>
+  <text x="48" y="140" fill="#10b981" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="500" letter-spacing="0.4">@NeoQuantumForge</text>
+
+  <!-- Tagline -->
+  <text x="48" y="166" fill="#a1a1aa" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="400">Building isolated security labs, privacy infrastructure, and clean automation.</text>
+
+  <!-- Divider + bottom meta bar -->
+  <line x1="46" y1="184" x2="854" y2="184" stroke="url(#ruleGrad)" stroke-width="1"/>
+  <text x="48" y="206" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">FOCUS // <tspan fill="#d4d4d8">TOR, NETWORK SECURITY &amp; PRIVACY INFRA</tspan></text>
+  <text x="854" y="206" text-anchor="end" fill="#71717a" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.2">STACK // <tspan fill="#d4d4d8">PYTHON &#x00B7; C++ &#x00B7; LINUX &#x00B7; DOCKER</tspan></text>
+</svg>

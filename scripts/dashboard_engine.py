@@ -1,10 +1,9 @@
 """
 dashboard_engine.py
 --------------------
-Renders dashboard.svg: a panel of live GitHub statistics (followers,
-stars, repo count, top languages, pinned/featured projects, etc.)
-using the shared svg_engine primitives. Rows fade in with a staggered
-delay to match the boot-sequence feel described in the project spec.
+Renders dashboard.svg: a minimal Obsidian Monochrome KPI telemetry strip
+populated from live GitHub statistics (public repos, stars, followers,
+top languages, latest repo, and sync timestamp).
 """
 
 from __future__ import annotations
@@ -14,10 +13,12 @@ from typing import Dict, List, Optional
 
 from config import DashboardConfig, IdentityConfig, ThemeConfig
 from github import Profile, Repository
-from svg_engine import SVGDocument, animate, group, line, rect, text
-from utils import format_count, get_logger, truncate, utc_now_iso
+from utils import format_count, get_logger, truncate, utc_now_iso, xml_escape
 
 log = get_logger("dashboard_engine")
+
+MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace"
+SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
 
 @dataclass
@@ -79,45 +80,70 @@ def build_dashboard_rows(profile: Profile, repos: List[Repository], pinned_names
 
 def render_dashboard_svg(rows: List[DashboardRow], theme: ThemeConfig, width: int,
                           height: int, fade_duration_s: float = 0.5) -> str:
-    doc = SVGDocument(width, height, font_family=theme.font_family, background=theme.panel_background)
-    doc.add(rect(0, 0, width, height, fill="none", stroke=theme.border, stroke_width=1, rx=10))
+    row_map = {r.label: r.value for r in rows}
+    public_repos = xml_escape(row_map.get("public repos", "0"))
+    stars = xml_escape(row_map.get("total stars", "0"))
+    followers = xml_escape(row_map.get("followers", "0"))
+    top_langs = xml_escape(truncate(row_map.get("top languages", "\u2014"), 24))
+    latest_repo = xml_escape(truncate(row_map.get("latest repo", "\u2014"), 22))
+    synced = xml_escape(row_map.get("last updated", utc_now_iso()))
 
-    header = group(id="dashboard-header")
-    header_text = text(18, 26, "LIVE DASHBOARD", fill=theme.accent, font_size=12,
-                        font_weight="bold", letter_spacing=1.5)
-    header.add(header_text)
-    doc.add(header)
-    doc.add(line(18, 36, width - 18, 36, stroke=theme.border, stroke_width=1))
+    col_w = width / 4.0
+    x1, x2, x3 = col_w, col_w * 2, col_w * 3
 
-    row_height = max((height - 56) / max(len(rows), 1), 18)
-    row_height = min(row_height, 26)
+    return f'''<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="GitHub live telemetry">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f0f12"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
 
-    label_x = 18
-    value_x = int(width * 0.42)
-    start_y = 58
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="12" fill="url(#cardBg)" stroke="{theme.border}" stroke-width="1"/>
 
-    row_group = group(id="dashboard-rows")
-    doc.add(row_group)
+  <!-- Top bar -->
+  <circle cx="26" cy="24" r="3.5" fill="{theme.accent}">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="38" y="28" fill="{theme.text_secondary}" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="1.8">LIVE TELEMETRY</text>
+  <text x="{width - 24}" y="28" text-anchor="end" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="0.4">SYNCED {synced}</text>
+  <line x1="20" y1="42" x2="{width - 20}" y2="42" stroke="#1f1f23" stroke-width="1"/>
 
-    for i, row in enumerate(rows):
-        y = start_y + i * row_height
-        if y > height - 10:
-            break
-        delay = 0.15 + i * 0.08
+  <!-- Vertical dividers -->
+  <line x1="{x1:.1f}" y1="58" x2="{x1:.1f}" y2="122" stroke="#1f1f23" stroke-width="1"/>
+  <line x1="{x2:.1f}" y1="58" x2="{x2:.1f}" y2="122" stroke="#1f1f23" stroke-width="1"/>
+  <line x1="{x3:.1f}" y1="58" x2="{x3:.1f}" y2="122" stroke="#1f1f23" stroke-width="1"/>
 
-        r_group = group(opacity=0)
-        r_group.add(animate("opacity", "0;1", f"{fade_duration_s}s", begin=f"{delay:.2f}s"))
+  <!-- KPI 1: Public Repos -->
+  <g>
+    <text x="26" y="72" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">REPOSITORIES</text>
+    <text x="26" y="106" fill="{theme.text_primary}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.5">{public_repos}</text>
+    <text x="26" y="123" fill="{theme.accent}" font-family="{MONO}" font-size="9.5">PUBLIC</text>
+  </g>
 
-        label_node = text(label_x, y, row.label.upper(), fill=theme.text_secondary,
-                           font_size=10.5, letter_spacing=0.5, font_family=theme.font_family)
-        value_node = text(value_x, y, truncate(row.value, 34), fill=theme.text_primary,
-                           font_size=11.5, font_family=theme.font_family)
+  <!-- KPI 2: Stars -->
+  <g>
+    <text x="{x1 + 24:.1f}" y="72" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">STARS EARNED</text>
+    <text x="{x1 + 24:.1f}" y="106" fill="{theme.text_primary}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.5">{stars}</text>
+    <text x="{x1 + 24:.1f}" y="123" fill="#71717a" font-family="{MONO}" font-size="9.5">NON-FORK</text>
+  </g>
 
-        r_group.add(label_node)
-        r_group.add(value_node)
-        row_group.add(r_group)
+  <!-- KPI 3: Followers -->
+  <g>
+    <text x="{x2 + 24:.1f}" y="72" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">FOLLOWERS</text>
+    <text x="{x2 + 24:.1f}" y="106" fill="{theme.text_primary}" font-family="{SANS}" font-size="28" font-weight="700" letter-spacing="-0.5">{followers}</text>
+    <text x="{x2 + 24:.1f}" y="123" fill="#71717a" font-family="{MONO}" font-size="9.5">NETWORK</text>
+  </g>
 
-    return doc.render()
+  <!-- KPI 4: Languages & Latest -->
+  <g>
+    <text x="{x3 + 24:.1f}" y="72" fill="#71717a" font-family="{MONO}" font-size="10" letter-spacing="1.2">STACK &amp; LATEST</text>
+    <text x="{x3 + 24:.1f}" y="96" fill="{theme.text_primary}" font-family="{MONO}" font-size="13" font-weight="600">{top_langs}</text>
+    <text x="{x3 + 24:.1f}" y="118" fill="{theme.accent}" font-family="{MONO}" font-size="10.5">&#x21B3; {latest_repo}</text>
+  </g>
+</svg>
+'''
 
 
 def build_dashboard_svg(profile: Profile, repos: List[Repository], pinned_names: List[str],
