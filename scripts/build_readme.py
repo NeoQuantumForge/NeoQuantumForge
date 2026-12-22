@@ -162,17 +162,17 @@ The Python + **GitHub Actions** SVG engine that powers this profile — fetching
 ### Stack
 
 <p>
-  <img src="https://img.shields.io/badge/Python-09090b?style=flat-square&logo=python&logoColor=10b981" alt="Python" />
-  <img src="https://img.shields.io/badge/C++-09090b?style=flat-square&logo=cplusplus&logoColor=10b981" alt="C++" />
-  <img src="https://img.shields.io/badge/TypeScript-09090b?style=flat-square&logo=typescript&logoColor=10b981" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Linux-09090b?style=flat-square&logo=linux&logoColor=f4f4f5" alt="Linux" />
-  <img src="https://img.shields.io/badge/Docker-09090b?style=flat-square&logo=docker&logoColor=f4f4f5" alt="Docker" />
-  <img src="https://img.shields.io/badge/FastAPI-09090b?style=flat-square&logo=fastapi&logoColor=10b981" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-09090b?style=flat-square&logo=react&logoColor=f4f4f5" alt="React" />
-  <img src="https://img.shields.io/badge/Wireshark-09090b?style=flat-square&logo=wireshark&logoColor=f4f4f5" alt="Wireshark" />
-  <img src="https://img.shields.io/badge/Tor_Lab-09090b?style=flat-square&logo=torproject&logoColor=10b981" alt="Tor" />
-  <img src="https://img.shields.io/badge/Git-09090b?style=flat-square&logo=git&logoColor=f4f4f5" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-09090b?style=flat-square&logo=githubactions&logoColor=f4f4f5" alt="GitHub Actions" />
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-09090b?style=flat-square&logo=python&logoColor=10b981" alt="Python" /></a>
+  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C++-09090b?style=flat-square&logo=cplusplus&logoColor=10b981" alt="C++" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-09090b?style=flat-square&logo=typescript&logoColor=10b981" alt="TypeScript" /></a>
+  <a href="https://www.kernel.org/"><img src="https://img.shields.io/badge/Linux-09090b?style=flat-square&logo=linux&logoColor=f4f4f5" alt="Linux" /></a>
+  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-09090b?style=flat-square&logo=docker&logoColor=f4f4f5" alt="Docker" /></a>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-09090b?style=flat-square&logo=fastapi&logoColor=10b981" alt="FastAPI" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-09090b?style=flat-square&logo=react&logoColor=f4f4f5" alt="React" /></a>
+  <a href="https://www.wireshark.org/"><img src="https://img.shields.io/badge/Wireshark-09090b?style=flat-square&logo=wireshark&logoColor=f4f4f5" alt="Wireshark" /></a>
+  <a href="https://github.com/NeoQuantumForge/ONYX"><img src="https://img.shields.io/badge/Tor_Lab-09090b?style=flat-square&logo=torproject&logoColor=10b981" alt="Tor Lab" /></a>
+  <a href="https://git-scm.com/"><img src="https://img.shields.io/badge/Git-09090b?style=flat-square&logo=git&logoColor=f4f4f5" alt="Git" /></a>
+  <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/GitHub_Actions-09090b?style=flat-square&logo=githubactions&logoColor=f4f4f5" alt="GitHub Actions" /></a>
 </p>
 
 ---
