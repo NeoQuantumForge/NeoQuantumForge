@@ -1054,10 +1054,10 @@
     <rect x="704" y="110" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
       <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.430s" fill="freeze" repeatCount="1"/>
     </rect>
-    <rect x="704" y="124" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
+    <rect x="704" y="124" width="11" height="11" fill="#064e3b" stroke-width="1" rx="2" opacity="0">
       <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.430s" fill="freeze" repeatCount="1"/>
     </rect>
-    <rect x="718" y="40" width="11" height="11" fill="#064e3b" stroke-width="1" rx="2" opacity="0">
+    <rect x="718" y="40" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
       <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.500s" fill="freeze" repeatCount="1"/>
     </rect>
     <rect x="718" y="54" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
