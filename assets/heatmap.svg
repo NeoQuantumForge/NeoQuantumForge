@@ -1108,14 +1108,17 @@
     <rect x="746" y="68" width="11" height="11" fill="#34d399" stroke-width="1" rx="2" opacity="0">
       <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.640s" fill="freeze" repeatCount="1"/>
     </rect>
-    <rect x="746" y="82" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
+    <rect x="746" y="82" width="11" height="11" fill="#047857" stroke-width="1" rx="2" opacity="0">
+      <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.640s" fill="freeze" repeatCount="1"/>
+    </rect>
+    <rect x="746" y="96" width="11" height="11" fill="#18181b" stroke-width="1" rx="2" opacity="0">
       <animate attributeName="opacity" values="0;1" dur="0.25s" begin="3.640s" fill="freeze" repeatCount="1"/>
     </rect>
   </g>
   <g opacity="0">
     <animate attributeName="opacity" values="0;1" dur="0.6s" begin="3.91s" fill="freeze" repeatCount="1"/>
     <text x="18" y="146" fill="#a1a1aa" font-size="11" font-weight="normal" text-anchor="start" opacity="1" xml-space="preserve">
-      Current streak: 1d   •   Longest streak: 3d   •   Total: 48
+      Current streak: 2d   •   Longest streak: 3d   •   Total: 50
     </text>
   </g>
   <g opacity="0">
