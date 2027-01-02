@@ -1,10 +1,10 @@
 # Profile maintenance
 
-GitHub displays one full-width GIF from [the reference profile](https://github.com/poteto/poteto). The image URL uses a specific commit so a change on the upstream branch cannot silently replace it. The original host must keep the file available. The repository license covers the code only.
+The [profile GIF](assets/profile.gif) lives in this repository. The README uses a relative path so it loads independently of the [original source](https://github.com/poteto/poteto/blob/fb3a6a0cb9ed4043bd1486557fb8356a4fa138ce/nice.gif). The MIT license covers the code only. The GIF retains its original rights.
 
 ## What appears on the profile
 
-- Edit the image source and alt text in `README.md` to change the banner. Keep the self-closing image tag.
+- To change the banner, replace `assets/profile.gif` and update the alt text in `README.md`. Keep the self-closing image tag.
 - Leave **Customize your pins** empty for GitHub’s automatic **Popular repositories** section. Selecting pins manually changes that section to **Pinned**.
 - GitHub draws the contribution calendar and **Activity overview**. The private contributions setting is independent.
 - Run `python3 check_profile.py` to check the layout. GitHub Actions runs this read-only check on profile edits. There is no scheduled writer, stored project list or profile token requirement.

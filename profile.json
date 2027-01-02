@@ -5,11 +5,11 @@
   },
   "identity": {
     "display_name": "Ali Rizwan",
-    "role": "Cybersecurity & Systems Student",
-    "tagline": "Building isolated security labs, privacy infrastructure, and clean automation.",
+    "role": "Cybersecurity student",
+    "tagline": "I build reproducible Tor labs, Linux desktop tools, and automation workflows.",
     "location": "Islamabad, Pakistan",
     "website": "",
-    "current_focus": "Tor, Network Security & Privacy Infra"
+    "current_focus": "Network privacy and Linux systems"
   },
   "photo": {
     "path": "assets/photo.jpg"
@@ -71,7 +71,7 @@
       },
       {
         "cmd": "focus",
-        "output": ["Tor, Network Security & Privacy Infra"]
+        "output": ["Network privacy and Linux systems"]
       },
       {
         "cmd": "projects",
