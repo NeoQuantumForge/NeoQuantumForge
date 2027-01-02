@@ -2,7 +2,7 @@ name: Check profile layout
 on:
   push:
     branches: [main]
-    paths: [README.md, profile.json, check_profile.py]
+    paths: [README.md, profile.json, check_profile.py, assets/profile.gif, .github/workflows/update-profile.yml]
   pull_request:
   workflow_dispatch:
 
