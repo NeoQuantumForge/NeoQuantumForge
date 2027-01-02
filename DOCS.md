@@ -1,75 +1,36 @@
-# NeoQuantumForge
+# Profile maintenance
 
-A GitHub Profile Operating System: an animated, self-drawing, always-current
-profile README built from live GitHub data, rendered entirely as
-GitHub-compatible SVG (no JavaScript), and refreshed automatically every day
-by GitHub Actions.
+GitHub displays one full-width GIF from [the reference profile](https://github.com/poteto/poteto). The image URL uses a specific commit so a change on the upstream branch cannot silently replace it. The original host must keep the file available. The repository license covers the code only.
 
-> `README.md` at the repository root is **generated output**, not something
-> you edit by hand. This file (`DOCS.md`) is the real documentation.
+## What appears on the profile
 
----
+- Edit the image source and alt text in `README.md` to change the banner. Keep the self-closing image tag.
+- Leave **Customize your pins** empty for GitHub’s automatic **Popular repositories** section. Selecting pins manually changes that section to **Pinned**.
+- GitHub draws the contribution calendar and **Activity overview**. The private contributions setting is independent.
+- Run `python3 check_profile.py` to check the layout. GitHub Actions runs this read-only check on profile edits. There is no scheduled writer, stored project list or profile token requirement.
 
-## What it does
+## Optional local SVG previews
 
-On boot, the profile:
-
-1. Prints a terminal-style boot sequence (`Initializing NeoQuantumForge...` → `System Ready.`)
-2. Draws an ASCII-art portrait of you, line by line, top to bottom
-3. Fades in a live dashboard (followers, stars, repos, top languages, pinned projects, ...)
-4. "Types" out a simulated terminal session (`whoami`, `projects`, `skills`, ...)
-5. Reveals a real GitHub contribution heatmap, week by week, with streak stats
-
-Everything is real SVG + SMIL animation (`<animate>`, `<set>`) — the same
-technique GitHub already allows in embedded images, so it renders correctly
-directly on your profile page with zero external JS.
-
-## Quick start
+These older tools remain available for experiments. Their SVGs, cached responses and demo values never appear on the live profile. The local builder never rewrites the README.
 
 ```bash
-git clone https://github.com/<you>/NeoQuantumForge.git
-cd NeoQuantumForge
-pip install -r requirements.txt
-
-# 1. Edit profile.json: set your GitHub username, name, role, links, etc.
-# 2. Drop a headshot at assets/photo.jpg (or update photo.path in profile.json)
-# 3. Build once locally to preview:
-python main.py
+python -m pip install -r requirements.txt
+python main.py --no-cache
 ```
 
-Open the generated `README.md` in a Markdown previewer (or just push it —
-GitHub renders the embedded SVGs natively) to see the result.
+The local builder uses the settings in `profile.json`. Public REST results work without credentials. GitHub GraphQL queries for native pins and the calendar use the optional token environment variable. Avoid committing credentials or private output.
 
-To go live:
-
-1. Create a **public repository named exactly your GitHub username**
-   (e.g. `github.com/octocat/octocat`) — this is what makes a README show
-   up on your profile page.
-2. Push this project into it.
-3. In the repo's Settings → Secrets → Actions, add a `PROFILE_TOKEN`
-   personal access token with `read:user` scope (needed for pinned
-   repositories and the contribution calendar, which the REST API can't
-   expose — only GraphQL can, and GraphQL requires a token even for public
-   data). Without it, the profile falls back to public REST data only
-   (no pinned repos / no heatmap).
-4. The included workflow (`.github/workflows/update-profile.yml`) runs
-   daily and on every push to `profile.json` or `scripts/**`, rebuilding
-   and committing the refreshed assets automatically.
-
-## Configuration
-
-Everything lives in `profile.json` — nothing is hardcoded in the engines.
-Key sections:
+## Configuration for previews
 
 | Section       | Controls |
 |---------------|----------|
 | `github`      | username, token env var |
 | `identity`    | display name, role, tagline, location, focus |
 | `photo`       | path to the source headshot |
-| `social_links`| badges rendered in the README footer |
+| `social_links`| optional contact metadata |
 | `theme`       | all colors + font family |
 | `animation`   | boot/typing/reveal speeds (ms) |
-| `dashboard`   | which widgets to show, pinned/featured repo overrides |
+| `dashboard`   | which widgets to show and how many languages to include |
 | `ascii`       | charset, columns, contrast, gamma, brightness, reveal speed |
 | `terminal`    | prompt string, typing speed, custom commands (supports `auto:pinned_repositories`, `auto:top_languages`, `auto:languages`) |
 | `layout`      | panel widths/heights, mobile breakpoint |
@@ -96,51 +57,19 @@ scripts/
   build_dashboard.py         |  glue: fetch + engine -> write assets/*.svg
   build_terminal.py          |
   build_heatmap.py          /
-  build_readme.py           boot.svg + final README.md assembly
+  build_readme.py           optional hero.svg only
   demo_data.py              offline fallback data (no crash without a token/network)
 assets/                     generated SVGs + your source photo live here
 cache/                      JSON response cache (TTL-based, gitignored contents optional)
 data/                       reserved for any additional generated data files
 .github/workflows/
-  update-profile.yml        daily automated rebuild + commit
+  update-profile.yml        read-only layout check
 ```
 
-**Every** SVG in this project is built through `svg_engine.py`. No other
-module constructs raw SVG strings — this is what the project spec calls
-"no duplicated SVG generation anywhere else," and it's what makes it
-possible to re-theme the whole profile by editing exactly one config
-section (`theme` in `profile.json`).
+## Local tests
 
-## Design language
-
-GitHub Dark, terminal/hacker aesthetic, monochrome with a single blue
-accent. No RGB cycling, no glitch effects, no glow — deliberately subtle,
-professional, and legible.
-
-## Performance & resilience
-
-* Full rebuild targets **under 10 seconds** (`main.py` logs a warning if
-  exceeded).
-* All GitHub calls go through a TTL'd JSON cache; a live-fetch failure
-  falls back to the last good cached response, and — if there is no cache
-  at all yet (e.g. first run right after cloning, no token configured) —
-  falls back further to clearly-labeled demo data so the build never
-  crashes.
-* Repository pagination is capped defensively at 1000 repos; the ASCII
-  engine and heatmap both degrade gracefully to whatever image/data size
-  is available.
-
-## Extending it
-
-* **New dashboard fields**: add a case to `field_map` in
-  `dashboard_engine.build_dashboard_rows`, then reference its key in
-  `profile.json → dashboard.widgets`.
-* **New terminal commands**: add an entry to `profile.json → terminal.commands`
-  (static output list, or `"auto:<key>"` sourced from
-  `terminal_engine.build_terminal_context`).
-* **New SVG widgets**: build them from `svg_engine.py` primitives and drop
-  the resulting `.svg` into the README template in `build_readme.py`.
+Run `python -m pip install pytest` and `python -m pytest tests` after installing the preview dependencies.
 
 ## License
 
-MIT — see `LICENSE`.
+See [LICENSE](LICENSE) for the project code.

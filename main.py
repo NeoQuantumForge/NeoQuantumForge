@@ -7,15 +7,14 @@ Single entry point for NeoQuantumForge. Running this script:
   1. Loads profile.json
   2. Fetches (or reuses cached) GitHub data: profile, repositories,
      pinned repos, languages, contribution calendar
-  3. Regenerates every SVG asset (boot, ascii, dashboard, terminal, heatmap)
-  4. Regenerates README.md
+  3. Builds optional local SVG previews without changing README.md
 
 Usage:
     python main.py                 # full run, using cache where fresh
     python main.py --no-cache      # force-refresh all GitHub data
     python main.py --skip-ascii    # skip the (slower) portrait rebuild
 
-This is also exactly what .github/workflows/update-profile.yml runs daily.
+GitHub displays repository cards and contributions independently.
 """
 
 from __future__ import annotations
