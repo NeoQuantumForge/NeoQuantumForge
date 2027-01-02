@@ -41,7 +41,10 @@ def _resolve_command_output(raw_output, identity: IdentityConfig,
 
 def build_terminal_context(repos: List[Repository], pinned_names: List[str],
                             top_languages: List[str]) -> Dict[str, List[str]]:
-    pinned_display = pinned_names or [r.name for r in repos[:5]]
+    available = {repo.name for repo in repos}
+    pinned_display = [name for name in pinned_names if name in available]
+    if not pinned_display:
+        pinned_display = [r.name for r in repos[:5]]
     return {
         "pinned_repositories": pinned_display or ["\u2014"],
         "top_languages": top_languages or ["\u2014"],

@@ -52,8 +52,9 @@ def build_dashboard_rows(profile: Profile, repos: List[Repository], pinned_names
                           identity: IdentityConfig, dash_cfg: DashboardConfig) -> List[DashboardRow]:
     top_langs = _top_languages(repos, dash_cfg.max_top_languages)
     latest = _latest_repository(repos)
-    pinned = pinned_names or dash_cfg.pinned_repositories
-    featured = dash_cfg.featured_repositories or pinned[:3]
+    available = {repo.name for repo in repos}
+    pinned = [name for name in pinned_names if name in available]
+    featured = pinned[:3]
 
     field_map = {
         "name": DashboardRow("name", profile.name or identity.display_name),
