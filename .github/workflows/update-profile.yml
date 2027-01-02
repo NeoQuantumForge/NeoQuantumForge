@@ -1,67 +1,21 @@
-name: Update NeoQuantumForge Profile
-
+name: Check profile layout
 on:
-  schedule:
-    # Runs daily at 05:00 UTC
-    - cron: "0 5 * * *"
-  workflow_dispatch: {}
   push:
     branches: [main]
-    paths:
-      - "profile.json"
-      - "assets/photo.jpg"
-      - "assets/photo.png"
-      - "scripts/**"
-      - "main.py"
+    paths: [README.md, profile.json, check_profile.py]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: neoquantumforge-profile-update
-  cancel-in-progress: true
+  contents: read
 
 jobs:
-  build:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 3
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: "pip"
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Restore cache directory
-        uses: actions/cache@v4
-        with:
-          path: cache
-          key: neoquantumforge-cache-${{ github.run_id }}
-          restore-keys: |
-            neoquantumforge-cache-
-
-      - name: Build profile
-        env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python main.py
-
-      - name: Commit and push changes
-        run: |
-          git config user.name "neoquantumforge-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add README.md assets/ cache/ data/
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-          else
-            git commit -m "chore: automated profile refresh [skip ci]"
-            git push
-          fi
+          persist-credentials: false
+      - name: Confirm the profile leaves repository cards to GitHub
+        run: python3 check_profile.py
